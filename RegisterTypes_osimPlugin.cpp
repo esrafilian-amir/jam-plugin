@@ -27,6 +27,9 @@
 
 #include "Smith2018ArticularContactForce.h"
 #include "Smith2018ContactMesh.h"
+#include "Esrafilian2027ContactMesh.h"
+#include "Esrafilian2027ArticularContactForce.h"
+#include "Esrafilian2027BeamMeniscus.h"
 
 using namespace OpenSim;
 using namespace std;
@@ -41,7 +44,10 @@ static dllObjectInstantiator instantiator;
 OSIMPLUGIN_API void RegisterTypes_osimPlugin()
 {
     Object::registerType( Smith2018ArticularContactForce() );
-     Object::registerType( Smith2018ContactMesh() );
+    Object::registerType( Smith2018ContactMesh() );
+    Object::registerType( Esrafilian2027ContactMesh() );
+    Object::registerType( Esrafilian2027ArticularContactForce() );
+    Object::registerType( Esrafilian2027BeamMeniscus() );
 }
 
 dllObjectInstantiator::dllObjectInstantiator() 
