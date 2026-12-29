@@ -1781,8 +1781,11 @@ void Esrafilian2027ContactMesh::generateDecorations(bool fixed,
         SimTK::Array_<SimTK::DecorativeGeometry>& geometry) const {
     Super::generateDecorations(fixed, hints, state, geometry);
 
-    // There is no fixed geometry to generate here.
-    if (fixed) { return; }
+    // The mesh is rigid in the frame of its body, so it is fixed geometry (as the
+    // Geometry of a body): the OpenSim GUI then redraws it when its Appearance
+    // (color, opacity, representation) is changed. As dynamic geometry the GUI
+    // made it once and only moved it afterwards.
+    if (!fixed) { return; }
 
     if (!get_Appearance().get_visible()) return;
     if (!hints.get_show_contact_geometry()) return;

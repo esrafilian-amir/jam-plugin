@@ -555,8 +555,10 @@ void Smith2018ContactMesh::generateDecorations(
 {
     Super::generateDecorations(fixed, hints, state, geometry);
 
-    // There is no fixed geometry to generate here.
-    if (fixed) { return; }
+    // The mesh is rigid in the frame of its body, so it is fixed geometry (as the
+    // Geometry of a body): the OpenSim GUI then redraws it when its Appearance
+    // (color, opacity, representation) is changed.
+    if (!fixed) { return; }
 
     if (!get_Appearance().get_visible()) return;
     if (!hints.get_show_contact_geometry()) return;
